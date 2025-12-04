@@ -28,7 +28,8 @@ const Stats = () => {
                  onContextMenu={handleRightFollowers}>
 
                 Followers: {stats.followers}</div>
-            <div onClick={handleLeftFollowing}
+            <div className={'stats'}
+                onClick={handleLeftFollowing}
                  onContextMenu={handleRightFollowing}>
                 Following: {stats.following}</div>
         </div>
