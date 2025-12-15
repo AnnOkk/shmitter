@@ -1,18 +1,31 @@
-import {useContext} from "react";
-import {ShmitterContext} from "../utils/context.js";
+import {changeName, changePhoto} from "../actions/accountActions.js";
+import {store} from "../configureStore/store.js";
+
 
 const Avatar = ({size}) => {
-    const {user, changeAvatar} = useContext(ShmitterContext)
+
+    const {photo, name} = store.getState();
 
     return (
         <img
             onClick={() => {
                 const url = prompt('Enter a new avatar URL')
-                changeAvatar(url)
+                if (url) {
+                    store.dispatch(changePhoto(url))
+                }
+
+            }}
+            onContextMenu={(e) => {
+                e.preventDefault();
+                const newName = prompt('Enter a new name');
+                if (newName) {
+                    store.dispatch(changeName(newName))
+                }
+
             }}
             className={`user-avatar ${size ?? ''}`}
-            src={user.avatar}
-            alt={user.name}
+            src={photo}
+            alt={name}
         />
     )
 }
