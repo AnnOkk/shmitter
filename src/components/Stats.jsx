@@ -1,33 +1,38 @@
 import Avatar from "./Avatar.jsx";
-import {store} from "../configureStore/store.js";
 import {changeFollowers, changeFollowings} from "../actions/accountActions.js";
-import {useSyncExternalStore} from "react";
+import {useDispatch, useSelector} from "react-redux";
 
 const Stats = () => {
 
-    const state = useSyncExternalStore(store.subscribe,
-        store.getState);
+    // const state = useSyncExternalStore(store.subscribe,
+    //     store.getState); //по моему, так короче
 
+    const photo=useSelector(state => state.photo);
+    const name=useSelector(state => state.name);
+    const followers=useSelector(state => state.followers);
+    const followings=useSelector(state => state.followings);
+
+    const dispatch = useDispatch();
     return (
         <div className={'user-stats'}>
             <div>
-                <Avatar user={state.photo}/>
-                {state.name}
+                <Avatar user={photo}/>
+                {name}
             </div>
             <div className={'stats'}>
-                <div onClick={()=>(store.dispatch(changeFollowers(+1)))}
+                <div onClick={()=>(dispatch(changeFollowers(+1)))}
                      onContextMenu={(e)=> {
                          e.preventDefault();
-                         store.dispatch(changeFollowers(-1))
+                         dispatch(changeFollowers(-1))
                      }}
-                >Followers: {state.followers} </div>
+                >Followers: {followers} </div>
                 <div
-                    onClick={()=> store.dispatch(changeFollowings(+1))}
+                    onClick={()=> dispatch(changeFollowings(+1))}
                     onContextMenu={(e)=> {
                         e.preventDefault();
-                        store.dispatch(changeFollowings(-1))
+                        dispatch(changeFollowings(-1))
                     }}
-                >Following: {state.followings}</div>
+                >Following: {followings}</div>
             </div>
         </div>
     )
