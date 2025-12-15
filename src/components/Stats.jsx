@@ -1,16 +1,12 @@
 import Avatar from "./Avatar.jsx";
-
 import {store} from "../configureStore/store.js";
 import {changeFollowers, changeFollowings} from "../actions/accountActions.js";
 import {useSyncExternalStore} from "react";
 
 const Stats = () => {
-    // const {user, } = useContext(ShmitterContext)
 
     const state = useSyncExternalStore(store.subscribe,
         store.getState);
-
-
 
     return (
         <div className={'user-stats'}>
